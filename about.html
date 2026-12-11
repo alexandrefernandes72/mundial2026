@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title data-key="about_page_title">Sobre o Projeto</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1 data-key="about_header_title">Sobre</h1>
+
+    <div class="controls">
+        <button id="toggle-theme">🌙 / ☀️</button>
+        <button id="toggle-lang">PT / EN</button>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" data-key="nav_home">Início</a></li>
+            <li><a href="grupos.php" data-key="nav_groups">Grupos</a></li>
+            <li><a href="estadios.html" data-key="nav_stadiums">Estádios</a></li>
+            <li><a href="calendario.html" data-key="nav_schedule">Calendário</a></li>
+            <li><a href="favoritos.html" data-key="nav_favorites">Favoritos</a></li>
+            <li><a href="equipas.php" data-key="nav_teams">Equipas</a></li>
+            <li><a href="about.html" data-key="nav_about">Sobre</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="about-section">
+
+        <h2 data-key="about_intro_title">Objetivo do Projeto</h2>
+
+        <p data-key="about_intro_text">
+            Este website foi desenvolvido no âmbito da unidade curricular Laboratório de Sistemas e Serviços Web (LSSW),
+            com o objetivo de aplicar conhecimentos de HTML, CSS e JavaScript no desenvolvimento de um projeto web funcional.
+        </p>
+
+        <h2 data-key="about_features_title">Funcionalidades Implementadas</h2>
+
+        <ul>
+            <li data-key="about_feature_1">Estrutura modular com várias páginas interligadas.</li>
+            <li data-key="about_feature_2">Sistema de tradução PT/EN utilizando atributos data-key.</li>
+            <li data-key="about_feature_3">Modo claro/escuro com armazenamento no localStorage.</li>
+            <li data-key="about_feature_4">Conteúdos organizados sobre grupos, estádios, calendário e seleções.</li>
+            <li data-key="about_feature_5">Página de favoritos com análise dos principais candidatos ao título.</li>
+            <li data-key="about_feature_6">Destaque visual de elementos clicáveis (menus e links) ao passar o rato por cima.</li>
+            <li data-key="about_feature_7">Imagens dos estádios apresentadas ao clicar nos cartões da página Estádios.</li>
+        </ul>
+
+        <h2 data-key="about_tech_title">Tecnologias Utilizadas</h2>
+
+        <p data-key="about_tech_text">
+            O projeto foi desenvolvido com HTML, CSS, JavaScript, PHP e MySQL/MariaDB. 
+            O HTML estrutura as páginas, o CSS define a apresentação visual, o JavaScript implementa funcionalidades 
+            como a tradução PT/EN e o modo claro/escuro, enquanto o PHP permite consultar e manipular dados armazenados 
+            na base de dados.
+        </p>
+
+        <h2 data-key="about_structure_title">Organização Lógica do Site</h2>
+
+        <p data-key="about_structure_text">
+            O site está organizado de forma modular em várias páginas interligadas, garantindo uma navegação clara e intuitiva.
+            A página inicial (index.html) funciona como ponto de entrada e apresenta os principais acessos às restantes secções.
+            As páginas grupos.php, estadios.html, calendario.html e equipas.php disponibilizam informação estruturada sobre os
+            diferentes aspetos do Mundial 2026, enquanto a página favoritos.html apresenta uma seleção das equipas com maior
+            probabilidade de vencer o torneio. Por fim, a página about.html descreve o desenvolvimento do projeto, cumprindo o
+            papel de relatório técnico. Toda a navegação é consistente entre páginas, assegurando uma experiência uniforme.
+        </p>
+
+        <h2 data-key="about_design_title">Separação entre Conteúdo e Formatação</h2>
+
+        <p data-key="about_design_text">
+            O desenvolvimento do site seguiu o princípio de separação entre conteúdo, apresentação, comportamento e dados. 
+            O HTML mantém a estrutura das páginas, o CSS externo concentra a formatação visual e o JavaScript gere funcionalidades 
+            do lado do cliente, como a tradução e o modo claro/escuro. No e-fólio B foi acrescentada uma camada server-side, 
+            usando PHP para consultar e atualizar dados numa base de dados MySQL/MariaDB. Desta forma, informação como seleções, 
+            grupos, ranking FIFA, participações em Mundiais, confederação e chaves de tradução passou a estar armazenada de forma 
+            persistente na base de dados.
+        </p>
+
+        <h2 data-key="server_info_title">Server-side info</h2>
+
+        <p data-key="server_info_intro">
+            No e-fólio B foi acrescentada uma componente server-side ao projeto, permitindo que parte da informação do site seja armazenada de forma persistente numa base de dados MySQL/MariaDB e apresentada dinamicamente através de PHP.
+        </p>
+
+        <ul>
+            <li data-key="server_info_point_1">As páginas grupos.php e equipas.php apresentam dados carregados a partir da base de dados.</li>
+            <li data-key="server_info_point_2">A página backoffice.php permite inserir novas equipas através de um formulário.</li>
+            <li data-key="server_info_point_3">A API REST permite consultar e atualizar dados da tabela equipas em formato JSON.</li>
+        </ul>
+
+        <details class="server-details">
+            <summary data-key="server_info_summary">Ver detalhes técnicos</summary>
+
+            <h3 data-key="server_db_title">Base de dados</h3>
+
+            <p data-key="server_db_text">
+                A base de dados utilizada chama-se mundial2026_2304363 e guarda informação estruturada sobre os grupos e as seleções do Mundial 2026.
+            </p>
+
+            <pre>
+        grupos(
+            id CHAR(1) PRIMARY KEY
+        )
+
+        equipas(
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            nome VARCHAR(100) UNIQUE,
+            grupo_id CHAR(1),
+            ranking INT,
+            participacoes INT,
+            confederacao VARCHAR(50),
+            translation_key VARCHAR(50),
+            FOREIGN KEY (grupo_id) REFERENCES grupos(id)
+        )
+            </pre>
+
+            <h3 data-key="server_pages_title">Páginas dinâmicas</h3>
+
+            <ul>
+                <li data-key="server_page_groups">grupos.php apresenta as seleções por grupo, com ranking FIFA e participações em Mundiais.</li>
+                <li data-key="server_page_teams">equipas.php apresenta as seleções por países-sede e confederação.</li>
+                <li data-key="server_page_backoffice">backoffice.php permite inserir novos registos completos de seleções na base de dados, através de formulário, demonstrando a funcionalidade de gestão de dados no lado do servidor.</li>
+            </ul>
+
+            <h3 data-key="server_backoffice_title">Backoffice</h3>
+
+            <pre>
+        http://localhost/mundial2026/backoffice.php
+            </pre>
+
+            <h3 data-key="server_api_title">API REST</h3>
+
+            <p data-key="server_api_text">
+                A API REST foi criada em PHP e permite consultar e atualizar dados da tabela equipas.
+            </p>
+
+            <h4>GET</h4>
+
+            <pre>
+        GET http://localhost/mundial2026/api/equipas.php
+        GET http://localhost/mundial2026/api/equipas.php?grupo=K
+        GET http://localhost/mundial2026/api/equipas.php?confederacao=UEFA
+        GET http://localhost/mundial2026/api/equipas.php?id=1
+            </pre>
+
+            <h4>PUT</h4>
+
+            <p data-key="server_put_text">
+                O método PUT permite atualizar dados de uma equipa existente.
+            </p>
+
+            <pre>
+        PUT http://localhost/mundial2026/api/equipas.php
+
+        {
+        "nome": "Portugal",
+        "ranking": 5,
+        "participacoes": 8
+        }
+            </pre>
+
+            <p data-key="server_put_response">Resposta esperada:</p>
+
+            <pre>
+        {
+        "mensagem": "Equipa atualizada com sucesso."
+        }
+            </pre>
+
+        </details>
+
+        <h2 data-key="about_author_title">Autor</h2>
+
+        <p data-key="about_author_text">
+            Este projeto foi desenvolvido por Alexandre Fernandes, estudante da Universidade Aberta, no âmbito da unidade curricular Laboratório de Sistemas e Serviços Web (LSSW).
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p data-key="footer_text">© 2026 - Mundial 2026</p>
+    <p data-key="footer_disclaimer">
+        Este site é um trabalho académico e não representa a FIFA ou qualquer entidade oficial.</p>
+</footer>
+
+</body>
+</html>

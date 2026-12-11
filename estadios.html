@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title data-key="stadiums_page_title">Estádios - Mundial 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1 data-key="stadiums_header_title">Estádios do Mundial 2026</h1>
+
+    <div class="controls">
+        <button id="toggle-theme">🌙 / ☀️</button>
+        <button id="toggle-lang">PT / EN</button>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" data-key="nav_home">Início</a></li>
+            <li><a href="grupos.php" data-key="nav_groups">Grupos</a></li>
+            <li><a href="estadios.html" data-key="nav_stadiums">Estádios</a></li>
+            <li><a href="calendario.html" data-key="nav_schedule">Calendário</a></li>
+            <li><a href="favoritos.html" data-key="nav_favorites">Favoritos</a></li>
+            <li><a href="equipas.php" data-key="nav_teams">Equipas</a></li>
+            <li><a href="about.html" data-key="nav_about">Sobre</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <h2 data-key="stadiums_intro_title">Cidades-Sede e Estádios</h2>
+
+    <p data-key="stadiums_intro_text">
+        O Mundial 2026 será realizado em 16 cidades distribuídas pelos Estados Unidos, Canadá e México.
+        Cada estádio foi selecionado pela sua capacidade, infraestrutura e importância no panorama desportivo.
+    </p>
+
+    <p class="stadium-click-info" data-key="stadiums_click_info">
+        Clique no cartão para ver o estádio.
+    </p>
+
+    <section class="estadios-container">
+
+        <!-- 1 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_1_name">MetLife Stadium</h3>
+            <p data-key="stadium_1_city">East Rutherford, Estados Unidos</p>
+            <p data-key="stadium_1_desc">
+                Um dos maiores estádios do torneio, conhecido por receber grandes eventos internacionais.
+            </p>
+
+            <img src="img/estadios/metlife.webp" alt="MetLife Stadium" class="stadium-img">
+        </article>
+
+        <!-- 2 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_2_name">AT&amp;T Stadium</h3>
+            <p data-key="stadium_2_city">Arlington, Estados Unidos</p>
+            <p data-key="stadium_2_desc">
+                Estádio moderno com teto retrátil e uma das maiores telas multimédia do mundo.
+            </p>
+
+            <img src="img/estadios/at&amp;t.webp" alt="AT&T Stadium" class="stadium-img">
+        </article>
+
+        <!-- 3 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_3_name">Mercedes-Benz Stadium</h3>
+            <p data-key="stadium_3_city">Atlanta, Estados Unidos</p>
+            <p data-key="stadium_3_desc">
+                Famoso pelo seu teto em forma de pétalas e pela arquitetura inovadora.
+            </p>
+
+            <img src="img/estadios/mercedes.webp" alt="Mercedes-Benz Stadium" class="stadium-img">
+        </article>
+
+        <!-- 4 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_4_name">NRG Stadium</h3>
+            <p data-key="stadium_4_city">Houston, Estados Unidos</p>
+            <p data-key="stadium_4_desc">
+                Estádio versátil com histórico de grandes eventos desportivos e culturais.
+            </p>
+
+            <img src="img/estadios/nrg.webp" alt="NRG Stadium" class="stadium-img">
+        </article>
+
+        <!-- 5 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_5_name">SoFi Stadium</h3>
+            <p data-key="stadium_5_city">Los Angeles, Estados Unidos</p>
+            <p data-key="stadium_5_desc">
+                Um dos estádios mais modernos do mundo, com design futurista e tecnologia avançada.
+            </p>
+
+            <img src="img/estadios/sofi.webp" alt="SoFi Stadium" class="stadium-img">
+        </article>
+
+        <!-- 6 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_6_name">Arrowhead Stadium</h3>
+            <p data-key="stadium_6_city">Kansas City, Estados Unidos</p>
+            <p data-key="stadium_6_desc">
+                Conhecido pela sua atmosfera intensa e pelos adeptos apaixonados.
+            </p>
+
+            <img src="img/estadios/arrowhead.webp" alt="Arrowhead Stadium" class="stadium-img">
+        </article>
+
+        <!-- 7 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_7_name">Gillette Stadium</h3>
+            <p data-key="stadium_7_city">Foxborough, Estados Unidos</p>
+            <p data-key="stadium_7_desc">
+                Casa de grandes equipas americanas, com excelente infraestrutura.
+            </p>
+
+            <img src="img/estadios/gillette.webp" alt="Gillette Stadium" class="stadium-img">
+        </article>
+
+        <!-- 8 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_8_name">Lumen Field</h3>
+            <p data-key="stadium_8_city">Seattle, Estados Unidos</p>
+            <p data-key="stadium_8_desc">
+                Famoso pela acústica e pelo ambiente vibrante criado pelos adeptos.
+            </p>
+
+            <img src="img/estadios/lumen.webp" alt="Lumen Field" class="stadium-img">
+        </article>
+
+        <!-- 9 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_9_name">Levi's Stadium</h3>
+            <p data-key="stadium_9_city">Santa Clara, Estados Unidos</p>
+            <p data-key="stadium_9_desc">
+                Estádio moderno com forte aposta em sustentabilidade e tecnologia.
+            </p>
+
+            <img src="img/estadios/levis.webp" alt="Levi's Stadium" class="stadium-img">
+        </article>
+
+        <!-- 10 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_10_name">Hard Rock Stadium</h3>
+            <p data-key="stadium_10_city">Miami, Estados Unidos</p>
+            <p data-key="stadium_10_desc">
+                Local icónico que recebe eventos desportivos e musicais de grande dimensão.
+            </p>
+
+            <img src="img/estadios/hardrock.webp" alt="Hard Rock Stadium" class="stadium-img">
+        </article>
+
+        <!-- 11 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_11_name">BC Place</h3>
+            <p data-key="stadium_11_city">Vancouver, Canadá</p>
+            <p data-key="stadium_11_desc">
+                Estádio coberto com design moderno e capacidade elevada.
+            </p>
+
+            <img src="img/estadios/bcplace.webp" alt="BC Place" class="stadium-img">
+        </article>
+
+        <!-- 12 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_12_name">BMO Field</h3>
+            <p data-key="stadium_12_city">Toronto, Canadá</p>
+            <p data-key="stadium_12_desc">
+                Casa da seleção canadiana, com ambiente vibrante e grande tradição.
+            </p>
+
+            <img src="img/estadios/bmo.webp" alt="BMO Field" class="stadium-img">
+        </article>
+
+        <!-- 13 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_13_name">Estadio Azteca</h3>
+            <p data-key="stadium_13_city">Cidade do México, México</p>
+            <p data-key="stadium_13_desc">
+                Um dos estádios mais históricos do mundo, palco de finais lendárias.
+            </p>
+
+            <img src="img/estadios/azteca.webp" alt="Estadio Azteca" class="stadium-img">
+        </article>
+
+        <!-- 14 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_14_name">Estadio Akron</h3>
+            <p data-key="stadium_14_city">Guadalajara, México</p>
+            <p data-key="stadium_14_desc">
+                Estádio moderno com arquitetura distinta e ambiente envolvente.
+            </p>
+
+            <img src="img/estadios/akron.webp" alt="Estadio Akron" class="stadium-img">
+        </article>
+
+        <!-- 15 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_15_name">Estadio BBVA</h3>
+            <p data-key="stadium_15_city">Monterrey, México</p>
+            <p data-key="stadium_15_desc">
+                Estádio com vista para montanhas, conhecido pela sua atmosfera única.
+            </p>
+
+            <img src="img/estadios/bbva.webp" alt="Estadio BBVA" class="stadium-img">
+        </article>
+
+        <!-- 16 -->
+        <article class="card-estadio" onclick="toggleEstadioImagem(this)">
+            <h3 data-key="stadium_16_name">Lincoln Financial Field</h3>
+            <p data-key="stadium_16_city">Philadelphia, Estados Unidos</p>
+            <p data-key="stadium_16_desc">
+                Estádio moderno e versátil, conhecido por receber grandes eventos desportivos e culturais.
+            </p>
+
+            <img src="img/estadios/lincoln.webp" alt="Lincoln Financial Field" class="stadium-img">
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    <p data-key="footer_text">© 2026 - Mundial 2026</p>
+    <p data-key="footer_disclaimer">
+        Este site é um trabalho académico e não representa a FIFA ou qualquer entidade oficial.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* ============================================================
+   VARIÁVEIS — TEMA CLARO
+============================================================ */
+
+:root {
+    --bg: #f5f5f5;
+    --text: #222;
+    --card-bg: #ffffff;
+    --card-border: #e0e0e0;
+    --accent: #004080;
+    --accent-dark: #002b59;
+    --header-bg: #004080;
+    --header-text: #ffffff;
+}
+
+/* ============================================================
+   VARIÁVEIS — TEMA ESCURO
+============================================================ */
+
+body.dark-mode {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --card-border: #333;
+    --accent: #66aaff;
+    --accent-dark: #003366;
+    --header-bg: #001f3d;
+    --header-text: #ffffff;
+}
+
+/* ============================================================
+   RESET BÁSICO
+============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* ============================================================
+   LAYOUT GERAL
+============================================================ */
+
+header,
+footer {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 1rem 1.5rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+main {
+    max-width: 1100px;
+    margin: 1.5rem auto 2rem auto;
+    padding: 0 1rem;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   CONTROLOS (TEMA / IDIOMA)
+============================================================ */
+
+.controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.controls button {
+    border: none;
+    padding: 0.4rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    background-color: #ffffff;
+    color: var(--accent);
+    transition: 0.2s ease;
+}
+
+body.dark-mode .controls button {
+    background-color: #333;
+    color: #fff;
+}
+
+.controls button:hover {
+    background-color: #cce0ff;
+}
+
+body.dark-mode .controls button:hover {
+    background-color: #555;
+}
+
+/* ============================================================
+   NAVEGAÇÃO
+============================================================ */
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+nav a {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================
+   TÍTULOS E TEXTO
+============================================================ */
+
+h2, h3 {
+    color: var(--accent);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 0.75rem;
+}
+
+/* ============================================================
+   TÍTULOS DAS CONFEDERAÇÕES (AFC, CAF, UEFA, etc.)
+============================================================ */
+
+.conf-title {
+    margin-top: 1.2rem;
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+/* ============================================================
+   SECÇÕES
+============================================================ */
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+/* ============================================================
+   CARTÕES (EQUIPAS, ESTÁDIOS, FAVORITOS, INDEX)
+============================================================ */
+
+.equipas-container,
+.estadios-container,
+.favoritos-container,
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.index-card,
+.card-equipa,
+.card-estadio,
+.card-favorito {
+    background-color: var(--card-bg);
+    border-radius: 6px;
+    padding: 1.2rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================
+   TABELAS (GRUPOS, CALENDÁRIO)
+============================================================ */
+
+.tabela-grupo,
+.tabela-calendario,
+.tabela-grupo-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    background-color: var(--card-bg);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+}
+
+.tabela-grupo th,
+.tabela-calendario th,
+.tabela-grupo-info th {
+    background-color: var(--accent);
+    color: #ffffff;
+    padding: 0.6rem 0.75rem;
+}
+
+.tabela-grupo td,
+.tabela-calendario td,
+.tabela-grupo-info td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--card-border);
+    color: var(--text);
+}
+
+.tabela-grupo-info tr:nth-child(even) td {
+    background-color: rgba(0,0,0,0.04);
+}
+
+body.dark-mode .tabela-grupo-info tr:nth-child(even) td {
+    background-color: #181818;
+}
+
+/* Centrar colunas Ranking e Participações */
+.tabela-grupo-info th:nth-child(2),
+.tabela-grupo-info th:nth-child(3),
+.tabela-grupo-info td:nth-child(2),
+.tabela-grupo-info td:nth-child(3) {
+    text-align: center;
+}
+
+/* ============================================================
+   GRUPOS — TÍTULOS
+============================================================ */
+
+.grupo h2 {
+    border-left: 6px solid var(--accent);
+    padding-left: 10px;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+============================================================ */
+
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .tabela-grupo-info th,
+    .tabela-grupo-info td {
+        font-size: 0.85rem;
+        padding: 0.55rem;
+    }
+}
+
+/* ============================================================
+   SERVER-SIDE INFO — DETALHES TÉCNICOS
+============================================================ */
+
+.server-details {
+    background-color: var(--card-bg);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    margin: 1.5rem 0 2rem 0;
+    padding: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.server-details summary {
+    background-color: var(--accent);
+    color: #ffffff;
+    padding: 0.9rem 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.server-details summary:hover {
+    background-color: var(--accent-dark);
+}
+
+.server-details summary::after {
+    content: "▼";
+    font-size: 0.9rem;
+}
+
+.server-details[open] summary::after {
+    content: "▲";
+}
+
+.server-details h3,
+.server-details h4,
+.server-details p,
+.server-details ul,
+.server-details pre {
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.server-details h3 {
+    margin-top: 1.2rem;
+}
+
+.server-details pre {
+    background-color: rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 0.8rem;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+body.dark-mode .server-details pre {
+    background-color: #181818;
+}
+
+/* ============================================================
+   IMAGENS DOS ESTÁDIOS
+============================================================ */
+
+.card-estadio {
+    cursor: pointer;
+}
+
+.card-estadio .stadium-img {
+    display: none !important;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-top: 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+}
+
+/* Mostrar imagem apenas quando o cartão for clicado */
+.card-estadio.mostrar-img .stadium-img {
+    display: block !important;
+}
+
+/* Quando abre imagem, o cartão ocupa mais largura */
+.card-estadio.mostrar-img {
+    grid-column: 1 / -1;
+}
+
+/* Em ecrãs pequenos, ocupa apenas uma coluna */
+@media (max-width: 768px) {
+    .card-estadio.mostrar-img {
+        grid-column: span 1;
+    }
+}
+
+/* ============================================================
+   INDICAÇÃO DE INTERAÇÃO NOS ESTÁDIOS
+============================================================ */
+
+.stadium-click-info {
+    display: inline-block;
+    font-weight: bold;
+    color: var(--accent);
+    background-color: var(--card-bg);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    margin-top: 0.5rem;
+}
